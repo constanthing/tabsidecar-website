@@ -354,7 +354,7 @@
           srow('Park after (hours)', 'Tabs you haven’t used for this long are parked.', input('6')),
           srow('Keep open', 'Always keep at least this many tabs open.', input('5')),
           srow('Count tabs', 'Browser-wide uses one count for all windows. Window-wide counts each window on its own.', select('Browser-wide'))]),
-        sgroup('Never park', [srow('Locked tabs', 'Right-click a tab → Lock Tab.', sw(true)), srow('Pinned tabs', '', sw(true)), srow('Tabs playing audio', '', sw(true))])],
+        sgroup('Never park', [srow('Locked tabs', 'Right-click a tab → Lock Tab.', sw(true)), srow('Pinned tabs', '', sw(true)), srow('Sites matching a pattern', 'Tabs whose URL matches any of these regular expressions are never parked.', '')])],
       ai: () => [sgroup('', [srow('AI tagging', 'Suggest labels for your tabs.', sw(false)),
           srow('AI window titles', 'Name windows automatically from the tabs they hold.', sw(true))])],
       swo: () => [sgroup('', [srow('Smart Window Organizer', 'Automatically move or close tabs that match your filters.', sw(true))]),
