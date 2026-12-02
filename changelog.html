@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-variant="changelog" data-bg="white">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TabSidecar Changelog</title>
+<meta name="description" content="What changed in each TabSidecar release, newest first, in a few short lines for each.">
+<link rel="stylesheet" href="assets/mock.css?v=202612021604">
+<link rel="stylesheet" href="assets/site.css?v=202612021604">
+<link rel="stylesheet" href="assets/windows.css?v=202612021604">
+<script src="assets/site.js?v=202612021604"></script>
+<script src="assets/icons.js?v=202612021604" defer></script>
+<script src="assets/mock.js?v=202612021604" defer></script>
+<style>
+  /* Changelog, read as a document like the privacy policy: one window per
+     release, newest first, its version as the title and its date beside it.
+     Inside, the release notes' headings and a few short lines each, written
+     for people who use TabSidecar (TabSentry #511). Nothing is collapsed, so
+     find-in-page reaches every line. Until a release is cut, its version and
+     date are placeholder words that the build refuses to publish (LEFTOVERS in
+     build_site.py); fill them in on release day. */
+  .doc-wrap { max-width: 880px; }
+  .hero { padding: 64px 0 40px; display: grid; gap: 14px; justify-items: start; }
+  .hero .h1 { font-size: clamp(34px, 4.4vw, 48px); margin: 0; }
+  .hero .lede { max-width: 36em; margin: 0; }
+
+  .releases { display: grid; gap: 28px; }
+  .release { scroll-margin-top: 72px; }
+  .swin-head { padding-left: 22px; }
+  /* The version and its date. Not .swin-meta: windows.css hides that on phones,
+     and the date belongs to the entry. Under the version when the row is narrow. */
+  .release .swin-head { height: auto; min-height: 58px; padding-top: 10px; padding-bottom: 10px; }
+  .rel-name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; min-width: 0; }
+  .rel-date { color: var(--faint); font-size: 14px; white-space: nowrap; }
+  .swin-body { padding: 24px 28px 28px; }
+  @media (max-width: 700px) { .swin-body { padding: 20px 16px 22px; } }
+
+  /* One heading from the release notes, then its lines */
+  .changes { margin-bottom: 22px; }
+  .changes:last-child { margin-bottom: 0; }
+  .changes h3 { margin: 0 0 8px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+  .changes ul { margin: 0; padding: 0 0 0 20px; display: grid; gap: 8px; color: var(--text-2); font-size: 15.5px; line-height: 1.6; max-width: 44em; }
+  .doc-end { height: 40px; }
+</style>
+<link rel="canonical" href="https://tabsidecar.com/changelog.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TabSidecar">
+<meta property="og:title" content="TabSidecar Changelog">
+<meta property="og:description" content="What changed in each TabSidecar release, newest first, in a few short lines for each.">
+<meta property="og:url" content="https://tabsidecar.com/changelog.html">
+<meta property="og:image" content="https://tabsidecar.com/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TabSidecar: Close tabs without losing them. The TabSidecar popup with a window of tabs.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/icon16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon32.png">
+</head>
+<body>
+
+<header class="site-nav lined"><div class="wrap">
+  <a class="wordmark" href="/"><span class="logo-tile">TS</span>TabSidecar</a>
+  <nav class="nav-links" aria-label="Site">
+    <a href="/#autopark">Features</a><a href="/#faq">FAQ</a><a href="privacy.html">Privacy</a>
+  </nav>
+  <a class="b sm on-computer" href="https://chromewebstore.google.com/detail/fcgiclcbpjeccamoihlbhcihommdfame?utm_source=item-share-cb">Add to Chrome</a><a class="b sm on-phone" href="https://chromewebstore.google.com/detail/fcgiclcbpjeccamoihlbhcihommdfame?utm_source=item-share-cb">View in store</a>
+</div></header>
+
+<main class="wrap doc-wrap" id="top">
+    <section class="hero">
+      <span class="eyebrow"><i data-icon="sparkle"></i>Changelog</span>
+      <h1 class="h1">What’s new in TabSidecar.</h1>
+      <p class="lede">What changed in each release, newest first.</p>
+    </section>
+
+    <div class="releases">
+    <article class="swin release" style="--wc:#3b82f6" id="v0.7.71">
+      <header class="swin-head"><span class="swin-dot"></span><div class="rel-name"><h2 class="swin-title">Version 0.7.71</h2><span class="rel-date">December 2, 2026</span></div></header>
+      <div class="swin-body">
+        <div class="changes"><h3>Accounts and Cloud Sync</h3><ul>
+          <li>You sign in and create an account on account.tabsidecar.com. TabSidecar is signed in when you’re done.</li>
+          <li>New accounts confirm their email with a code. New passwords need 10 or more characters and can’t be very common.</li>
+          <li>Change your password or delete your account there too. Deleting keeps your computer’s tabs and windows.</li>
+          <li>Cloud Sync keeps and lists about a week of snapshots per device.</li>
+        </ul></div>
+        <div class="changes"><h3>AI window titles</h3><ul>
+          <li>Without an account, AI window titles are limited to 50 a day. Windows show if their title is waiting, generating or skipped.</li>
+        </ul></div>
+        <div class="changes"><h3>Windows and tabs</h3><ul>
+          <li>The Closed page now lists locked and nicknamed tabs you closed. Reopen brings one back with its lock and nickname.</li>
+          <li>Give a window an intent: an optional line under its name saying what it’s for.</li>
+          <li>A new Last session page shows which windows from your last session came back, with Restore for the rest.</li>
+          <li>The restore banner lists your named windows first, and Hide no longer deletes anything.</li>
+          <li>After Chrome restarts, windows and tabs keep their names and locks more reliably.</li>
+          <li>Windows restored from a JSON backup or a Cloud Sync snapshot keep their colors.</li>
+          <li>A ↑N badge counts the tabs AutoParked since you last opened TabSidecar.</li>
+          <li>Automatic backups keep the newest 30 files. Ones you make yourself are never deleted.</li>
+        </ul></div>
+        <div class="changes"><h3>Security</h3><ul>
+          <li>Tab titles and icons from websites and backups can’t add markup to TabSidecar’s pages.</li>
+        </ul></div>
+        <div class="changes"><h3>Removing TabSidecar</h3><ul>
+          <li>Removing TabSidecar opens a short, optional page on tabsidecar.com that asks why.</li>
+        </ul></div>
+      </div>
+    </article>
+    </div>
+    <div class="doc-end"></div>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  <a class="wordmark" href="/"><span class="logo-tile">TS</span>TabSidecar</a>
+  <span class="grow"></span>
+  <a href="privacy.html">Privacy</a><a href="support.html">Support</a><a href="changelog.html">Changelog</a><a href="https://chromewebstore.google.com/detail/fcgiclcbpjeccamoihlbhcihommdfame?utm_source=item-share-cb">Chrome Web Store</a>
+  <span>© 2026</span>
+</div></footer>
+
+</body>
+</html>
