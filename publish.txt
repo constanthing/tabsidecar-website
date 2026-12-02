@@ -12,6 +12,7 @@ assets/site.js
 assets/uninstall.js
 assets/windows.css
 assets/windows.js
+changelog.html
 favicon.ico
 icons/default-favicon.png
 icons/icon128.png
