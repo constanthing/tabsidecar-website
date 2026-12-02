@@ -1,0 +1,25 @@
+# The files this site publishes, written by TabSentry/website/build_site.py.
+# deploy_check.py (the Pages build command) publishes exactly these.
+404.html
+_headers
+_redirects
+apple-touch-icon.png
+assets/icons.js
+assets/mock.css
+assets/mock.js
+assets/site.css
+assets/site.js
+assets/uninstall.js
+assets/windows.css
+assets/windows.js
+favicon.ico
+icons/default-favicon.png
+icons/icon128.png
+icons/icon16.png
+icons/icon32.png
+icons/icon48.png
+icons/og-image.png
+index.html
+privacy.html
+support.html
+uninstall.html

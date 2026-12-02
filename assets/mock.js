@@ -164,16 +164,43 @@
   const RB_RESTORED = ['daily', 'launch', 'reading', 'home'];
   const RB_MISSING = {
     named: [
-      { name: 'Tax return 2024', intent: 'File before Oct 15', meta: '11 tabs · Sun 6:02 PM', to: 'closed', favs: [fv('I', '#1a73e8'), fv('T', '#2ca01c'), fv('D', '#4285f4')] },
-      { name: 'Q4 planning', meta: '9 tabs · Yesterday', to: 'saved', favs: [fv('S', '#0f9d58'), fv('N', '#191919'), fv('F', '#f24e1e')] },
+      { name: 'Tax return 2024', intent: 'File before Oct 15', count: 11, seen: 'Sun 6:02 PM', to: 'closed', favs: [fv('I', '#1a73e8'), fv('T', '#2ca01c'), fv('D', '#4285f4')] },
+      { name: 'Q4 planning', count: 9, seen: 'Yesterday', to: 'saved', favs: [fv('S', '#0f9d58'), fv('N', '#191919'), fv('F', '#f24e1e')] },
     ],
     other: [
-      { name: 'Laptop research', ai: true, meta: '6 tabs · 3h ago', to: 'closed', favs: [fv('V', '#5200ff'), fv('R', '#e0301e'), fv('W', '#111827')] },
-      { name: 'Untitled Window', meta: '4 tabs · 6h ago', to: 'closed', favs: [fv('W', '#636466'), fv('G', '#24292f'), fv('Y', '#ff6600')] },
-      { name: 'Untitled Window', meta: '2 tabs · Sat 11:40 AM', to: 'closed', favs: [fv('M', '#ea4335'), fv('▶', '#ff0000')] },
+      { name: 'Laptop research', ai: true, count: 6, seen: '3h ago', to: 'closed', favs: [fv('V', '#5200ff'), fv('R', '#e0301e'), fv('W', '#111827')] },
+      { name: 'Untitled Window', count: 4, seen: '6h ago', to: 'closed', favs: [fv('W', '#636466'), fv('G', '#24292f'), fv('Y', '#ff6600')] },
+      { name: 'Untitled Window', count: 2, seen: 'Sat 11:40 AM', to: 'closed', favs: [fv('M', '#ea4335'), fv('▶', '#ff0000')] },
     ],
   };
-  const HIDE_TIP = { saved: 'Already in Saved Windows', closed: 'Moves to Closed Windows' };
+  // A window of the same session hidden from the banner earlier: it moved to
+  // the Closed page and left the banner, so the Last session page shows it as
+  // Moved to Closed and the picture's Closed page lists it. Its name is an AI
+  // title, so it is one of the Other windows, as Laptop research is.
+  const MOVED_TO_CLOSED = {
+    kitchen: { name: 'Kitchen remodel', ai: true, color: C.fuchsia, tabs: [fv('H', '#4dbc15'), fv('I', '#0058a3'), fv('P', '#e60023'), fv('L', '#004990'), fv('▶', '#ff0000')] },
+  };
+  // When the browser started, on the banner and the Last session page alike.
+  const LAUNCHED = 'Chrome started Mon 9:02 AM';
+  const HIDE_TIP = { saved: 'Already in Saved Windows', closed: 'Moves to the Closed page' };
+
+  // The Last session page (last-session.js, #272): the same session as the
+  // banner, built from its lists so the two can't disagree (#543): its
+  // restored windows, its missing ones, and the window moved to Closed, each
+  // with what became of it, in the banner's two groups. Statuses are
+  // STATUS_LABEL's words; a missing window has Restore and Hide, one moved to
+  // Closed has Restore. The website check compares these copies with the
+  // popup's.
+  const LS_STATUS = { 'restored-auto': 'Restored automatically', 'restored-by-you': 'Restored by you', missing: 'Missing', 'moved-to-closed': 'Moved to Closed' };
+  const LS_RESTORE_TIP = 'Opens this window again with all its tabs, its name and its locks';
+  // Of the banner's restored windows, the ones you restored; the rest came back on their own.
+  const RESTORED_BY_YOU = ['home'];
+  const lsWindow = (w, status) => ({ name: w.name, count: w.tabs.length, favs: w.tabs, status });
+  const lsMissing = w => ({ ...w, status: 'missing' });
+  const LAST_SESSION = {
+    named: [...RB_RESTORED.map(key => lsWindow(WINDOWS[key], RESTORED_BY_YOU.includes(key) ? 'restored-by-you' : 'restored-auto')), ...RB_MISSING.named.map(lsMissing)],
+    other: [...RB_MISSING.other.map(lsMissing), ...Object.values(MOVED_TO_CLOSED).map(w => lsWindow(w, 'moved-to-closed'))],
+  };
   function restoredBanner({ missing = false, open = true } = {}) {
     const keys = RB_RESTORED;
     const list = (o = open) => `<details class="rb-restored"${o ? ' open' : ''}><summary><span class="rb-chev">${icon('chev-r')}</span>Show restored windows</summary>
@@ -183,7 +210,7 @@
     }
     const row = (w, i) => `<div class="rb-window" data-rb="${i}">
         <span class="fav-strip">${w.favs.map(fav).join('')}</span>
-        <span class="rb-wtxt"><b>${w.ai ? `<span class="rb-ai" title="AI title">${icon('sparkle')}</span>` : ''}${esc(w.name)}</b>${w.intent ? `<i>${esc(w.intent)}</i>` : ''}<span>${esc(w.meta)}</span></span>
+        <span class="rb-wtxt"><b>${w.ai ? `<span class="rb-ai" title="AI title">${icon('sparkle')}</span>` : ''}${esc(w.name)}</b>${w.intent ? `<i>${esc(w.intent)}</i>` : ''}<span>${w.count} tabs · ${esc(w.seen)}</span></span>
         <span class="rb-acts"><button class="btn sm" data-rb-act="restore">Restore this window</button><button class="btn sm" data-rb-act="hide" title="${HIDE_TIP[w.to]}">Hide</button><button class="icon-btn" title="More">${icon('more')}</button></span>
         <span class="rb-done">Restored</span>
       </div>`;
@@ -207,7 +234,7 @@
     const restored = new Set(), hidden = new Set();
     const title = () => {
       const left = all.length - restored.size - hidden.size, back = RB_RESTORED.length + restored.size;
-      rb.querySelector('[data-rb-title]').innerHTML = (left ? `${back} windows restored · ${left} still missing` : `${back} windows restored from your last session`) + ' · <span class="rb-when">Chrome started Mon 9:02 AM</span>';
+      rb.querySelector('[data-rb-title]').innerHTML = (left ? `${back} windows restored · ${left} still missing` : `${back} windows restored from your last session`) + ` · <span class="rb-when">${LAUNCHED}</span>`;
       rb.querySelector('[data-rb-other]').textContent = RB_MISSING.other.filter((_, i) => !hidden.has(RB_MISSING.named.length + i)).length;
       rb.querySelector('.rb-missing-head').hidden = left < 2;
     };
@@ -233,7 +260,7 @@
         if (act === 'restore') restore(i);
         else {
           hidden.add(i); rb.querySelector(`[data-rb="${i}"]`).classList.add('is-gone');
-          toast(`${all[i].to === 'saved' ? 'Hidden. It stays in Saved Windows.' : 'Moved to Closed Windows.'} <button type="button" class="toast-undo" data-rb-act="undo" data-i="${i}">Undo</button>`);
+          toast(`${all[i].to === 'saved' ? 'Hidden. It stays in Saved Windows.' : 'Moved to the Closed page.'} <button type="button" class="toast-undo" data-rb-act="undo" data-i="${i}">Undo</button>`);
           // From the keyboard the focus goes to Undo, as on the popup's banner (#338).
           if (!e.detail) rb.querySelector('.toast-undo').focus();
         }
@@ -291,7 +318,7 @@
      ------------------------------------------------------------------ */
   const NAV = [
     ['tabs', 'grid', 'Tabs', 20], null,
-    ['saved', 'bookmark', 'Saved Windows'], ['closed', 'history', 'Closed Windows'], null,
+    ['saved', 'bookmark', 'Saved Windows'], ['closed', 'history', 'Closed'], ['last-session', 'restore', 'Last session'], null,
     ['autoparked', 'park', 'AutoParked', 9], ['cloud', 'cloud', 'Cloud Sync'],
   ];
   const NAV_BOTTOM = [['help', 'help', 'Help'], ['settings', 'gear', 'Settings'], ['account', 'user', 'Account']];
@@ -327,7 +354,7 @@
           srow('Park after (hours)', 'Tabs you haven’t used for this long are parked.', input('6')),
           srow('Keep open', 'Always keep at least this many tabs open.', input('5')),
           srow('Count tabs', 'Browser-wide uses one count for all windows. Window-wide counts each window on its own.', select('Browser-wide'))]),
-        sgroup('Never park', [srow('Locked tabs', 'Right-click a tab → Lock Tab.', sw(true)), srow('Pinned tabs', '', sw(true)), srow('Tabs playing audio', '', sw(true))])],
+        sgroup('Never park', [srow('Locked tabs', 'Right-click a tab → Lock Tab.', sw(true)), srow('Pinned tabs', '', sw(true)), srow('Sites matching a pattern', 'Tabs whose URL matches any of these regular expressions are never parked.', '')])],
       ai: () => [sgroup('', [srow('AI tagging', 'Suggest labels for your tabs.', sw(false)),
           srow('AI window titles', 'Name windows automatically from the tabs they hold.', sw(true))])],
       swo: () => [sgroup('', [srow('Smart Window Organizer', 'Automatically move or close tabs that match your filters.', sw(true))]),
@@ -368,25 +395,39 @@
     recipes: { name: 'Weekend recipes', color: C.pink, tabs: [fv('N', '#111111'), fv('S', '#d52b1e'), fv('▶', '#ff0000')] },
   };
 
+  const windowOf = key => WINDOWS[key] || SAVED_EXTRA[key] || MOVED_TO_CLOSED[key];
+
   function windowList(kind) {
     const rows = kind === 'saved' ? [['launch', 'Opened 2d ago'], ['daily', 'Opened today']]
       : kind === 'savedMany' ? [['daily', 'Opened today'], ['launch', 'Opened 2d ago'], ['q4', 'Opened 3d ago'], ['trip', 'Opened last week'], ['jobs', 'Opened Sep 18'], ['recipes', 'Opened Sep 14']]
-      : [['home', 'Closed 2h ago'], ['reading', 'Closed yesterday']];
+      : [['kitchen', 'Closed 1h ago'], ['home', 'Closed 2h ago'], ['reading', 'Closed yesterday']];
     kind = kind === 'savedMany' ? 'saved' : kind;
     return rows.map(([k, when]) => {
-      const w = WINDOWS[k] || SAVED_EXTRA[k];
+      const w = windowOf(k);
       return `<article class="win" style="--wc:${w.color}" data-win="${k}"><div class="win-head"><span class="wdot" style="margin-left:6px"></span><span class="win-title">${esc(w.name)}</span>
         <span class="win-meta">${w.tabs.length} tabs · ${when}</span>${favStrip(w.tabs)}
         <span class="win-actions"><button class="btn sm">${icon(kind === 'saved' ? 'popout' : 'restore')}${kind === 'saved' ? 'Open' : 'Restore'}</button></span></div></article>`;
     }).join('');
   }
 
+  // Markup follows rowHtml() and groupsHtml() in last-session.js.
+  function lastSessionRow(w) {
+    const restore = w.status === 'missing' || w.status === 'moved-to-closed' ? `<button class="btn sm" title="${LS_RESTORE_TIP}">Restore</button>` : '';
+    const hide = w.status === 'missing' ? `<button class="btn sm" title="${HIDE_TIP[w.to]}">Hide</button>` : '';
+    return `<div class="ls-row"><span class="fav-strip">${w.favs.slice(0, 3).map(fav).join('')}</span>
+      <span class="ls-text"><span class="ls-title">${esc(w.name)}</span>${w.intent ? `<span class="ls-intent">${esc(w.intent)}</span>` : ''}</span>
+      <span class="sub-meta">${w.count} tabs</span><span class="ls-status" data-status="${w.status}">${LS_STATUS[w.status]}</span>
+      ${restore || hide ? `<span class="ls-actions">${restore}${hide}</span>` : ''}</div>`;
+  }
+  const lastSessionGroups = () => [['Named windows', LAST_SESSION.named], ['Other windows', LAST_SESSION.other]]
+    .map(([heading, list]) => `<div class="card"><div class="card-head"><h3>${heading}</h3><span class="sub-meta">${list.length}</span></div><div class="rows">${list.map(lastSessionRow).join('')}</div></div>`).join('');
+
   // A window card's title wins the room (#504). Where it would be cut, the
   // meta goes first, then the plain tags (Saved, locks, AI; never Current or
   // Anchored), then the favicons one at a time, then the whole strip.
   // Measured on the card itself, so it holds wherever the card sits.
   function fitWindowHead(card) {
-    const tabs = (WINDOWS[card.dataset.win] || SAVED_EXTRA[card.dataset.win]).tabs;
+    const tabs = windowOf(card.dataset.win).tabs;
     const title = card.querySelector('.win-title');
     const meta = card.querySelector('.win-meta');
     const plainTags = [...card.querySelectorAll('.win-head .tag:not(.brand):not(.anchor)')];
@@ -419,7 +460,8 @@
         <div class="list">${winCard('launch', { closed: folded(s, 'launch') })}${winCard('reading', { closed: folded(s, 'reading') })}${winCard('home', { closed: folded(s, 'home') })}</div>
         <button class="fab">${icon('chat')}Chats</button>`;
       case 'saved': return topbar('Saved Windows', 'Search saved windows') + `<p class="subtitle">Reusable windows you saved for later. Opening one keeps it saved.</p><div class="list">${windowList('saved')}</div>`;
-      case 'closed': return topbar('Closed Windows', 'Search closed windows') + `<p class="subtitle">Windows you recently closed, ready to restore.</p><div class="list"><div class="group-label">Today</div>${windowList('closed')}</div>`;
+      case 'closed': return topbar('Closed', 'Search closed windows') + `<p class="subtitle">Windows you recently closed, ready to restore.</p><div class="list"><div class="group-label">Today</div>${windowList('closed')}</div>`;
+      case 'last-session': return topbar('Last session') + `<p class="subtitle">Every window your last session had open, and whether it came back.<span class="subtitle-count"> ${LAUNCHED}.</span></p><div class="list">${lastSessionGroups()}</div>`;
       case 'autoparked': return topbar('AutoParked', 'Search parked tabs') + `<p class="subtitle">Tabs closed automatically after 6h of inactivity. Nothing is lost.</p>
         <div class="list">${statGrid()}
           <div class="card"><div class="card-head"><h3>Tabs parked over time</h3><span class="r">${seg(['7 days', '14 days', '30 days'], '7 days')}</span></div>

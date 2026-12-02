@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TabSidecar Privacy Policy</title>
 <meta name="description" content="How TabSidecar handles your data: what it accesses, what stays on your computer, and what it sends when you use an optional feature.">
-<link rel="stylesheet" href="assets/mock.css?v=202610310016">
-<link rel="stylesheet" href="assets/site.css?v=202610310016">
-<link rel="stylesheet" href="assets/windows.css?v=202610310016">
-<script src="assets/site.js?v=202610310016"></script>
-<script src="assets/icons.js?v=202610310016" defer></script>
-<script src="assets/mock.js?v=202610310016" defer></script>
+<link rel="stylesheet" href="assets/mock.css?v=202611292116">
+<link rel="stylesheet" href="assets/site.css?v=202611292116">
+<link rel="stylesheet" href="assets/windows.css?v=202611292116">
+<script src="assets/site.js?v=202611292116"></script>
+<script src="assets/icons.js?v=202611292116" defer></script>
+<script src="assets/mock.js?v=202611292116" defer></script>
 <style>
   /* Privacy policy in the Windows design, read as a document: At a glance is
      the one window (assets/windows.css, blue); every other section is a plain
@@ -111,7 +111,7 @@
       <span class="eyebrow"><i data-icon="shield"></i>Privacy policy</span>
       <h1 class="h1">How TabSidecar handles your data.</h1>
       <p class="lede">TabSidecar runs in your browser and keeps your tabs and windows on your device unless you choose a feature that sends them elsewhere, like cloud sync.</p>
-      <p class="meta">Last updated October 30, 2026</p>
+      <p class="meta">Last updated November 29, 2026</p>
     </section>
 
     <article class="swin" style="--wc:#3b82f6" id="glance">
@@ -178,7 +178,6 @@
       <h2>Chrome permissions</h2>
       <div class="grp"><h3>Permissions</h3><div class="panel">
         <div class="row perm"><span class="pname"><code>tabs</code></span><div class="txt"><div class="sub">Used to read, organize, move, create, focus, pin and close tabs.</div></div></div>
-        <div class="row perm"><span class="pname"><code>tabGroups</code></span><div class="txt"><div class="sub">Used to read the names and colors of your tab groups for Local Bridge (see below). Nothing else uses it.</div></div></div>
         <div class="row perm"><span class="pname"><code>windows</code></span><div class="txt"><div class="sub">Used to inspect, name, restore, focus, create and remove browser windows.</div></div></div>
         <div class="row perm"><span class="pname"><code>alarms</code></span><div class="txt"><div class="sub">Used for scheduled tasks such as auto-park checks, automatic backups, automatic cloud sync and delayed processing.</div></div></div>
         <div class="row perm"><span class="pname"><code>storage</code></span><div class="txt"><div class="sub">Used to keep window and tab identities, recovery state and diagnostics on your device, so windows can be matched back after a restart.</div></div></div>
@@ -189,7 +188,7 @@
         <div class="row perm"><span class="pname"><code>downloads</code></span><div class="txt"><div class="sub">Used to save the backup files you export, and the automatic backups you turn on, to your downloads folder.</div></div></div>
       </div></div>
       <div class="grp"><h3>Host permissions</h3><div class="panel">
-        <div class="row perm"><span class="pname"><code>http://*/*</code><br><code>https://*/*</code></span><div class="txt"><div class="sub">All websites. This also covers Local Bridge's local address (<code>127.0.0.1</code>), and exists for the two page scripts below.</div></div></div>
+        <div class="row perm"><span class="pname"><code>http://*/*</code><br><code>https://*/*</code></span><div class="txt"><div class="sub">All websites. This exists for the two page scripts below.</div></div></div>
         <div class="row perm"><span class="pname"><code>https://<wbr>api.tabsidecar.com/*</code></span><div class="txt"><div class="sub">AI window titles.</div></div></div>
         <div class="row perm"><span class="pname"><code>https://<wbr>quqhdnkypnuxvmibnzhn<wbr>.supabase.co/*</code></span><div class="txt"><div class="sub">Accounts, cloud sync and the update-email list.</div></div></div>
       </div></div>
@@ -203,7 +202,6 @@
     <section class="sec doc" id="storage">
       <h2>How information is stored</h2>
       <p>TabSidecar stores its working data locally in the extension's own IndexedDB database and Chrome extension storage. That data may include open tabs, windows, saved windows, auto-parked tabs, closed URLs, settings, labels, nicknames, saved-for-later items and similar organization metadata. Browsing sessions that TabSidecar tracks for restoring windows stay on your device and are not included in backup files.</p>
-      <p>Local Bridge, an optional feature for tools running on your own computer, can share a snapshot of your windows, tabs and tab groups with a program listening at <code>127.0.0.1</code>. It is off by default, needs a secret you paste in to turn it on, and never sends anything off your computer.</p>
       <p>When you export backup files, the extension generates them locally and saves them through Chrome's download system. Exported settings leave out the AI install identifier and your sign-in session.</p>
     </section>
 

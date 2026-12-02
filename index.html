@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TabSidecar: close tabs without losing them</title>
 <meta name="description" content="TabSidecar parks the tabs you've stopped using, brings your windows back after Chrome restarts, and keeps every tab one search away.">
-<link rel="stylesheet" href="assets/mock.css?v=202610310016">
-<link rel="stylesheet" href="assets/site.css?v=202610310016">
-<link rel="stylesheet" href="assets/windows.css?v=202610310016">
-<script src="assets/site.js?v=202610310016"></script>
-<script src="assets/icons.js?v=202610310016" defer></script>
-<script src="assets/mock.js?v=202610310016" defer></script>
-<script src="assets/windows.js?v=202610310016" defer></script>
+<link rel="stylesheet" href="assets/mock.css?v=202611292116">
+<link rel="stylesheet" href="assets/site.css?v=202611292116">
+<link rel="stylesheet" href="assets/windows.css?v=202611292116">
+<script src="assets/site.js?v=202611292116"></script>
+<script src="assets/icons.js?v=202611292116" defer></script>
+<script src="assets/mock.js?v=202611292116" defer></script>
+<script src="assets/windows.js?v=202611292116" defer></script>
 <style>
   /* Windows: the page is a window list. One background; every section is a
      window card in its own window color, drawn the way the popup draws Tint
@@ -133,7 +133,6 @@
             <ul class="never">
               <li><span class="n-ico"><i data-icon="pin"></i></span><span><b>Pinned tabs</b> never park.</span></li>
               <li><span class="n-ico"><i data-icon="lock"></i></span><span><b>Locked tabs</b> never park, however long they sit.</span></li>
-              <li><span class="n-ico"><i data-icon="audio"></i></span><span><b>Tabs playing sound</b> never park.</span></li>
             </ul>
             <div><button class="b quiet sm" data-replay><i data-icon="refresh"></i>Replay</button></div>
           </div>
@@ -156,7 +155,7 @@
             <p class="copy">A crash, a force-quit, an update, a laptop that ran out of battery. TabSidecar keeps a copy of every window as you work and matches each one back when Chrome opens again, with its name, color and locked tabs.</p>
             <ul class="steps">
               <li><b>Named windows first.</b> The windows you named, saved or anchored are listed on top, ready to restore.</li>
-              <li><b>The rest folds away.</b> Untitled windows wait under Other windows. Hide one and it moves to Closed Windows.</li>
+              <li><b>The rest folds away.</b> Untitled windows wait under Other windows. Hide one and it moves to the Closed page.</li>
               <li><b>Nothing is lost.</b> The Last session page lists every window your last session had, and whether it came back.</li>
             </ul>
             <p class="copy">Anchor the window you open every morning. When Chrome starts, it comes back on its own, without a click.</p>
@@ -244,7 +243,7 @@
       </header>
       <div class="swin-body faq" style="padding:0">
         <details open><summary>Does Auto-Park delete my tabs?<i data-icon="chev"></i></summary><div class="a">No. A parked tab is closed, not forgotten. It’s saved under AutoParked with its title and address, and reopens in one click.</div></details>
-        <details><summary>Which tabs never park?<i data-icon="chev"></i></summary><div class="a">Pinned tabs, locked tabs and tabs playing audio. Lock any tab from its right-click menu.</div></details>
+        <details><summary>Which tabs never park?<i data-icon="chev"></i></summary><div class="a">Pinned tabs and locked tabs. Lock any tab from its right-click menu.</div></details>
         <details><summary>What happens if Chrome crashes?<i data-icon="chev"></i></summary><div class="a">TabSidecar saves your windows in the background. When Chrome starts again, it matches each window back and shows you what it restored.</div></details>
         <details><summary>Where are my tabs stored?<i data-icon="chev"></i></summary><div class="a">In your browser, on your computer. Cloud Sync is optional and stays off unless you sign in.</div></details>
         <details><summary>What does Cloud Sync leave out?<i data-icon="chev"></i></summary><div class="a">Your sign-in session and the history of single tabs you closed. Closed windows are included. Each device keeps about a week of snapshots, so you can go back to an earlier one.</div></details>
