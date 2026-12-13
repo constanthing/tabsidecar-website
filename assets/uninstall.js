@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/uninstall_feedback`, {
         method: 'POST',
         referrerPolicy: 'no-referrer',
-        headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        headers: { apikey: SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
         body: JSON.stringify({ reasons, note: text || null, extension_version: version })
       });
       if (!res.ok) {
