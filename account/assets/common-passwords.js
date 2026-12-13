@@ -1,8 +1,8 @@
-// Checks a new password against common-passwords.txt, TabSentry's
-// background/common-passwords.txt (built by scripts/build-common-passwords.mjs; the
+// Checks a new password against common-passwords.txt, the list beside this script
+// (built by scripts/build-common-passwords.mjs; the
 // extension itself no longer sets passwords, #186). build_site.py copies that file next to
 // this script, so the list loads from beside it with the script's own build
-// version (serve.py serves it there in a prototype preview). The ~450 KB list
+// version (a prototype preview loads it from where it is). The ~450 KB list
 // loads on the first check. If it can't load, the password is allowed.
 (() => {
   const src = document.currentScript?.src || location.href;
